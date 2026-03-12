@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Pedidos</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📋 Sistema de Anotação de Pedidos</h1>
+    </header>
+
+    <main>
+      <!-- Formulário para adicionar pedido -->
+      <section class="form-section">
+        <h2>Novo Pedido</h2>
+        <form id="formPedido">
+          <div class="form-group">
+            <label for="cliente">Cliente:</label>
+            <input type="text" id="cliente" name="cliente" required placeholder="Nome do cliente">
+          </div>
+
+          <div class="form-group">
+            <label for="descricao">Descrição:</label>
+            <textarea id="descricao" name="descricao" required placeholder="Descrição do pedido" rows="4"></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="valor">Valor (R$):</label>
+              <input type="number" id="valor" name="valor" step="0.01" min="0" value="0" placeholder="0.00">
+            </div>
+
+            <div class="form-group">
+              <label for="status">Status:</label>
+              <select id="status" name="status">
+                <option value="pendente">Pendente</option>
+                <option value="em-preparacao">Em Preparação</option>
+                <option value="pronto">Pronto</option>
+                <option value="entregue">Entregue</option>
+                <option value="cancelado">Cancelado</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-submit">Adicionar Pedido</button>
+        </form>
+      </section>
+
+      <!-- Lista de pedidos -->
+      <section class="list-section">
+        <h2>Pedidos <span id="contador">(0)</span></h2>
+        <div id="filtros" class="filtros">
+          <button class="btn-filter active" data-filter="todos">Todos</button>
+          <button class="btn-filter" data-filter="pendente">Pendentes</button>
+          <button class="btn-filter" data-filter="em-preparacao">Em Preparação</button>
+          <button class="btn-filter" data-filter="pronto">Prontos</button>
+          <button class="btn-filter" data-filter="entregue">Entregues</button>
+        </div>
+
+        <div id="pedidosList" class="pedidos-list">
+          <p class="empty-message">Nenhum pedido registrado ainda</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 Sistema de Pedidos - Node.js + HTML</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

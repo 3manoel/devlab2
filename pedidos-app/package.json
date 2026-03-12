@@ -1,0 +1,17 @@
+{
+  "name": "pedidos-app",
+  "version": "1.0.0",
+  "description": "Aplicação para anotar pedidos",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["pedidos", "nodejs"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "body-parser": "^1.20.2"
+  }
+}
